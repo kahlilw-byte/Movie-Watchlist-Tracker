@@ -3,11 +3,7 @@
 #include <vector>
 using namespace std;
 
-// =====================================================
 // Author: Kahlil
-// Movie class, constructor, and setter functions
-// =====================================================
-
 class Movie {
 private:
     string title;
@@ -33,11 +29,7 @@ public:
         watched = w;
     }
 
-    // =================================================
     // Author: Malaya
-    // Getter functions and PrintMovie
-    // =================================================
-
     string GetTitle() const {
         return title;
     }
@@ -54,7 +46,7 @@ public:
         cout << "Title: " << title << endl;
         cout << "Year: " << year << endl;
 
-        if (watched == true) {
+        if (watched) {
             cout << "Status: Watched" << endl;
         }
         else {
@@ -64,126 +56,112 @@ public:
 };
 
 
-// Menu constants
-
-const char QUIT = 'Q';
-const char ADD = 'A';
-const char INSERT = 'B';
-const char REMOVE = 'C';
-const char SEARCH = 'D';
-const char VIEW = 'E';
-const char SORT_TITLE = 'F';
-const char SORT_YEAR = 'G';
-const char REVERSE = 'H';
-const char OLDEST = 'I';
-const char NEWEST = 'J';
-const char UPDATE = 'K';
-const char FILTER = 'L';
-
-
-// =====================================================
 // Author: Damien
-// PrintMenu function
-// =====================================================
-
 void PrintMenu() {
     cout << endl;
-    cout << "A. Add Movie" << endl;
-    cout << "B. Insert Movie" << endl;
-    cout << "C. Remove Movie" << endl;
-    cout << "D. Search Movie" << endl;
-    cout << "E. Display All Movies" << endl;
-    cout << "F. Sort Movies by Title" << endl;
-    cout << "G. Sort Movies by Year" << endl;
-    cout << "H. Reverse Watchlist" << endl;
-    cout << "I. Find Oldest Movie" << endl;
-    cout << "J. Find Newest Movie" << endl;
-    cout << "K. Update Watch Status" << endl;
-    cout << "L. Filter Movies by Watch Status" << endl;
-    cout << "Q. Quit" << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "==============================" << endl;
+    cout << "   MOVIE WATCHLIST TRACKER" << endl;
+    cout << "==============================" << endl;
+    cout << "1. Add Movie" << endl;
+    cout << "2. Insert Movie" << endl;
+    cout << "3. Remove Movie" << endl;
+    cout << "4. Search Movie" << endl;
+    cout << "5. Display All Movies" << endl;
+    cout << "6. Sort Movies by Title" << endl;
+    cout << "7. Sort Movies by Year" << endl;
+    cout << "8. Reverse Watchlist" << endl;
+    cout << "9. Find Oldest Movie" << endl;
+    cout << "10. Find Newest Movie" << endl;
+    cout << "11. Update Watch Status" << endl;
+    cout << "12. Filter Movies" << endl;
+    cout << "0. Quit" << endl;
+    cout << "==============================" << endl;
+}
+
+
+// Simple helper to display movie names
+void ShowMovieList(const vector<Movie>& watchlist) {
+    if (watchlist.empty()) {
+        cout << "Your watchlist is currently empty." << endl;
+        return;
+    }
+
+    for (int i = 0; i < watchlist.size(); i++) {
+        cout << i + 1 << ". "
+             << watchlist.at(i).GetTitle()
+             << " (" << watchlist.at(i).GetYear() << ")"
+             << endl;
+    }
 }
 
 
 int main() {
-
     vector<Movie> watchlist;
 
-    watchlist.push_back(Movie("Inception", 2010, false));
-    watchlist.push_back(Movie("The Dark Knight", 2008, false));
-    watchlist.push_back(Movie("Interstellar", 2014, false));
-    watchlist.push_back(Movie("Dune: Part Two", 2024, false));
+    watchlist.push_back(Movie("Inception", 2010));
+    watchlist.push_back(Movie("The Dark Knight", 2008));
+    watchlist.push_back(Movie("Interstellar", 2014));
+    watchlist.push_back(Movie("Dune: Part Two", 2024));
 
-    char choice = ' ';
+    int choice = -1;
 
-    cout << "Use the following menu to manage your movie watchlist!" << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "Welcome to the Movie Watchlist Tracker!" << endl;
 
-
-    while (choice != QUIT) {
-
+    while (choice != 0) {
         PrintMenu();
 
-        cout << "Enter your choice: ";
+        cout << "Choose an option: ";
         cin >> choice;
 
-        choice = toupper(choice);
 
-
-        // =================================================
         // Author: Kahlil
-        // Feature 1: Add Movie
-        // =================================================
-
-        if (choice == ADD) {
-
+        // Add Movie
+        if (choice == 1) {
             string title;
             int year;
             int watchedInput;
 
             cin.ignore();
 
+            cout << endl;
+            cout << "ADD MOVIE" << endl;
+
             cout << "Enter movie title: ";
             getline(cin, title);
 
-            cout << "Enter movie year: ";
+            cout << "Enter release year: ";
             cin >> year;
 
-            cout << "Enter 1 if watched or 0 if not watched: ";
+            cout << "Have you watched this movie?" << endl;
+            cout << "Enter 1 for Yes or 0 for No: ";
             cin >> watchedInput;
 
             Movie newMovie(title, year, watchedInput == 1);
-
             watchlist.push_back(newMovie);
 
-            cout << "Movie added!" << endl;
+            cout << endl;
+            cout << "\"" << title << "\" was added to your watchlist!" << endl;
         }
 
 
-        // =================================================
         // Author: Kahlil
-        // Feature 2: Insert Movie
-        // =================================================
-
-        else if (choice == INSERT) {
-
+        // Insert Movie
+        else if (choice == 2) {
             string title;
             int year;
             int watchedInput;
             int position;
 
+            cout << endl;
+            cout << "INSERT MOVIE" << endl;
             cout << "Current Watchlist:" << endl;
 
-            for (int i = 0; i < watchlist.size(); ++i) {
-                cout << i + 1 << ". "
-                     << watchlist.at(i).GetTitle()
-                     << endl;
-            }
+            ShowMovieList(watchlist);
 
-            cout << "Available positions to insert: 1 to "
-                 << watchlist.size() + 1 << endl;
-
-            cout << "Enter position to insert movie: ";
+            cout << endl;
+            cout << "Enter where you want to insert the movie." << endl;
+            cout << "Choose position 1 through "
+                 << watchlist.size() + 1 << ": ";
             cin >> position;
 
             if (position >= 1 &&
@@ -194,134 +172,114 @@ int main() {
                 cout << "Enter movie title: ";
                 getline(cin, title);
 
-                cout << "Enter movie year: ";
+                cout << "Enter release year: ";
                 cin >> year;
 
                 cout << "Enter 1 if watched or 0 if not watched: ";
                 cin >> watchedInput;
 
-                Movie newMovie(
-                    title,
-                    year,
-                    watchedInput == 1
-                );
+                Movie newMovie(title, year, watchedInput == 1);
 
                 watchlist.insert(
                     watchlist.begin() + position - 1,
                     newMovie
                 );
 
-                cout << "Movie inserted!" << endl;
+                cout << endl;
+                cout << "\"" << title
+                     << "\" was inserted at position "
+                     << position << "." << endl;
             }
             else {
-                cout << "Invalid position." << endl;
+                cout << "That is not a valid position." << endl;
             }
         }
 
 
-        // =================================================
         // Author: Haniel
-        // Feature 1: Remove Movie
-        // =================================================
-
-        else if (choice == REMOVE) {
-
-            if (watchlist.size() == 0) {
-
-                cout << "Watchlist is empty." << endl;
+        // Remove Movie
+        else if (choice == 3) {
+            if (watchlist.empty()) {
+                cout << "There are no movies to remove." << endl;
             }
             else {
-
                 int position;
 
+                cout << endl;
+                cout << "REMOVE MOVIE" << endl;
                 cout << "Current Watchlist:" << endl;
 
-                for (int i = 0; i < watchlist.size(); ++i) {
-                    cout << i + 1 << ". "
-                         << watchlist.at(i).GetTitle()
-                         << endl;
-                }
+                ShowMovieList(watchlist);
 
-                cout << "Enter movie number to remove: ";
+                cout << endl;
+                cout << "Enter the number of the movie you want to remove: ";
                 cin >> position;
 
                 if (position >= 1 &&
                     position <= watchlist.size()) {
 
+                    string removedTitle =
+                        watchlist.at(position - 1).GetTitle();
+
                     watchlist.erase(
                         watchlist.begin() + position - 1
                     );
 
-                    cout << "Movie removed!" << endl;
+                    cout << "\"" << removedTitle
+                         << "\" was removed." << endl;
                 }
                 else {
-                    cout << "Invalid movie number." << endl;
+                    cout << "That movie number is not valid." << endl;
                 }
             }
         }
 
 
-        // =================================================
         // Author: Kahlil
-        // Feature 3: Search Movie
-        // =================================================
-
-        else if (choice == SEARCH) {
-
+        // Search Movie
+        else if (choice == 4) {
             string searchTitle;
             bool found = false;
 
             cin.ignore();
 
-            cout << "Enter movie title to search: ";
+            cout << endl;
+            cout << "SEARCH MOVIE" << endl;
+
+            cout << "Enter the exact movie title: ";
             getline(cin, searchTitle);
 
-            for (int i = 0;
-                 i < watchlist.size();
-                 ++i) {
-
-                if (watchlist.at(i).GetTitle()
-                    == searchTitle) {
-
-                    cout << "Movie found:" << endl;
-
+            for (int i = 0; i < watchlist.size(); i++) {
+                if (watchlist.at(i).GetTitle() == searchTitle) {
+                    cout << endl;
+                    cout << "Movie found!" << endl;
                     watchlist.at(i).PrintMovie();
 
                     found = true;
-
                     break;
                 }
             }
 
-            if (found == false) {
-
-                cout << "Movie not found." << endl;
+            if (!found) {
+                cout << "Sorry, that movie is not in your watchlist." << endl;
             }
         }
 
 
-        // =================================================
         // Author: Malaya
-        // Feature 1: Display All Movies
-        // =================================================
+        // Display Movies
+        else if (choice == 5) {
+            cout << endl;
+            cout << "YOUR MOVIE WATCHLIST" << endl;
 
-        else if (choice == VIEW) {
-
-            if (watchlist.size() == 0) {
-
-                cout << "Watchlist is empty." << endl;
+            if (watchlist.empty()) {
+                cout << "Your watchlist is empty." << endl;
             }
             else {
-
-                cout << endl;
-                cout << "MOVIE WATCHLIST" << endl;
-
-                for (int i = 0;
-                     i < watchlist.size();
-                     ++i) {
-
+                for (int i = 0; i < watchlist.size(); i++) {
                     cout << endl;
                     cout << "Movie " << i + 1 << endl;
+                    cout << "-------------------" << endl;
 
                     watchlist.at(i).PrintMovie();
                 }
@@ -329,26 +287,14 @@ int main() {
         }
 
 
-        // =================================================
         // Author: Damien
-        // Feature 1: Sort Movies by Title
-        // Uses selection sort
-        // =================================================
-
-        else if (choice == SORT_TITLE) {
-
-            for (int i = 0;
-                 i < watchlist.size() - 1;
-                 ++i) {
-
+        // Sort Movies by Title
+        else if (choice == 6) {
+            for (int i = 0; i < watchlist.size() - 1; i++) {
                 int smallestIndex = i;
 
-                for (int j = i + 1;
-                     j < watchlist.size();
-                     ++j) {
-
-                    if (watchlist.at(j).GetTitle()
-                        <
+                for (int j = i + 1; j < watchlist.size(); j++) {
+                    if (watchlist.at(j).GetTitle() <
                         watchlist.at(smallestIndex).GetTitle()) {
 
                         smallestIndex = j;
@@ -356,37 +302,22 @@ int main() {
                 }
 
                 Movie temp = watchlist.at(i);
-
-                watchlist.at(i) =
-                    watchlist.at(smallestIndex);
-
+                watchlist.at(i) = watchlist.at(smallestIndex);
                 watchlist.at(smallestIndex) = temp;
             }
 
-            cout << "Movies sorted by title." << endl;
+            cout << "Movies are now sorted alphabetically by title." << endl;
         }
 
 
-        // =================================================
         // Author: Damien
-        // Feature 2: Sort Movies by Year
-        // Uses selection sort
-        // =================================================
-
-        else if (choice == SORT_YEAR) {
-
-            for (int i = 0;
-                 i < watchlist.size() - 1;
-                 ++i) {
-
+        // Sort Movies by Year
+        else if (choice == 7) {
+            for (int i = 0; i < watchlist.size() - 1; i++) {
                 int smallestIndex = i;
 
-                for (int j = i + 1;
-                     j < watchlist.size();
-                     ++j) {
-
-                    if (watchlist.at(j).GetYear()
-                        <
+                for (int j = i + 1; j < watchlist.size(); j++) {
+                    if (watchlist.at(j).GetYear() <
                         watchlist.at(smallestIndex).GetYear()) {
 
                         smallestIndex = j;
@@ -394,212 +325,169 @@ int main() {
                 }
 
                 Movie temp = watchlist.at(i);
-
-                watchlist.at(i) =
-                    watchlist.at(smallestIndex);
-
+                watchlist.at(i) = watchlist.at(smallestIndex);
                 watchlist.at(smallestIndex) = temp;
             }
 
-            cout << "Movies sorted by year." << endl;
+            cout << "Movies are now sorted from oldest to newest." << endl;
         }
 
 
-        // =================================================
         // Author: Damien
-        // Feature 3: Reverse Watchlist
-        // =================================================
-
-        else if (choice == REVERSE) {
-
+        // Reverse Watchlist
+        else if (choice == 8) {
             int left = 0;
             int right = watchlist.size() - 1;
 
             while (left < right) {
-
                 Movie temp = watchlist.at(left);
 
-                watchlist.at(left) =
-                    watchlist.at(right);
-
+                watchlist.at(left) = watchlist.at(right);
                 watchlist.at(right) = temp;
 
-                ++left;
-                --right;
+                left++;
+                right--;
             }
 
-            cout << "Watchlist reversed." << endl;
+            cout << "The watchlist order has been reversed." << endl;
         }
 
 
-        // =================================================
         // Author: Haniel
-        // Feature 2: Find Oldest Movie
-        // =================================================
-
-        else if (choice == OLDEST) {
-
-            if (watchlist.size() == 0) {
-
-                cout << "Watchlist is empty." << endl;
+        // Oldest Movie
+        else if (choice == 9) {
+            if (watchlist.empty()) {
+                cout << "Your watchlist is empty." << endl;
             }
             else {
-
                 int oldestIndex = 0;
 
-                for (int i = 1;
-                     i < watchlist.size();
-                     ++i) {
-
-                    if (watchlist.at(i).GetYear()
-                        <
+                for (int i = 1; i < watchlist.size(); i++) {
+                    if (watchlist.at(i).GetYear() <
                         watchlist.at(oldestIndex).GetYear()) {
 
                         oldestIndex = i;
                     }
                 }
 
-                cout << "Oldest movie:" << endl;
-
+                cout << endl;
+                cout << "OLDEST MOVIE" << endl;
                 watchlist.at(oldestIndex).PrintMovie();
             }
         }
 
 
-        // =================================================
         // Author: Haniel
-        // Feature 3: Find Newest Movie
-        // =================================================
-
-        else if (choice == NEWEST) {
-
-            if (watchlist.size() == 0) {
-
-                cout << "Watchlist is empty." << endl;
+        // Newest Movie
+        else if (choice == 10) {
+            if (watchlist.empty()) {
+                cout << "Your watchlist is empty." << endl;
             }
             else {
-
                 int newestIndex = 0;
 
-                for (int i = 1;
-                     i < watchlist.size();
-                     ++i) {
-
-                    if (watchlist.at(i).GetYear()
-                        >
+                for (int i = 1; i < watchlist.size(); i++) {
+                    if (watchlist.at(i).GetYear() >
                         watchlist.at(newestIndex).GetYear()) {
 
                         newestIndex = i;
                     }
                 }
 
-                cout << "Newest movie:" << endl;
-
+                cout << endl;
+                cout << "NEWEST MOVIE" << endl;
                 watchlist.at(newestIndex).PrintMovie();
             }
         }
 
 
-        // =================================================
         // Author: Malaya
-        // Feature 2: Update Watch Status
-        // =================================================
+        // Update Watch Status
+        else if (choice == 11) {
+            if (watchlist.empty()) {
+                cout << "Your watchlist is empty." << endl;
+            }
+            else {
+                int position;
+                int watchedInput;
 
-        else if (choice == UPDATE) {
+                cout << endl;
+                cout << "UPDATE WATCH STATUS" << endl;
 
-            string title;
-            int watchedInput;
-            bool found = false;
+                ShowMovieList(watchlist);
 
-            cin.ignore();
+                cout << endl;
+                cout << "Enter the movie number you want to update: ";
+                cin >> position;
 
-            cout << "Enter movie title: ";
-            getline(cin, title);
+                if (position >= 1 &&
+                    position <= watchlist.size()) {
 
-            for (int i = 0;
-                 i < watchlist.size();
-                 ++i) {
-
-                if (watchlist.at(i).GetTitle()
-                    == title) {
-
-                    cout << "Enter 1 if watched or 0 if not watched: ";
+                    cout << "Enter 1 for Watched or 0 for Not Watched: ";
                     cin >> watchedInput;
 
-                    watchlist.at(i).SetWatched(
+                    watchlist.at(position - 1).SetWatched(
                         watchedInput == 1
                     );
 
-                    cout << "Watch status updated!" << endl;
-
-                    found = true;
-
-                    break;
+                    cout << "Watch status updated for "
+                         << watchlist.at(position - 1).GetTitle()
+                         << "." << endl;
                 }
-            }
-
-            if (found == false) {
-
-                cout << "Movie not found." << endl;
+                else {
+                    cout << "That movie number is not valid." << endl;
+                }
             }
         }
 
 
-        // =================================================
         // Author: Malaya
-        // Feature 3: Filter Movies by Watch Status
-        // =================================================
-
-        else if (choice == FILTER) {
-
+        // Filter Movies
+        else if (choice == 12) {
             int status;
             bool found = false;
 
-            cout << "Enter 1 for watched movies or "
-                 << "0 for not watched movies: ";
-
+            cout << endl;
+            cout << "FILTER MOVIES" << endl;
+            cout << "1. Show watched movies" << endl;
+            cout << "0. Show movies not watched" << endl;
+            cout << "Enter your choice: ";
             cin >> status;
 
             cout << endl;
-            cout << "FILTERED MOVIES" << endl;
 
-            for (int i = 0;
-                 i < watchlist.size();
-                 ++i) {
+            if (status == 1) {
+                cout << "WATCHED MOVIES" << endl;
+            }
+            else {
+                cout << "MOVIES NOT WATCHED" << endl;
+            }
 
-                if (watchlist.at(i).GetWatched()
-                    == (status == 1)) {
-
-                    watchlist.at(i).PrintMovie();
-
+            for (int i = 0; i < watchlist.size(); i++) {
+                if (watchlist.at(i).GetWatched() == (status == 1)) {
                     cout << endl;
-
+                    watchlist.at(i).PrintMovie();
                     found = true;
                 }
             }
 
-            if (found == false) {
-
-                cout << "No movies match that filter."
-                     << endl;
+            if (!found) {
+                cout << "No movies match your filter." << endl;
             }
         }
 
 
-        else if (choice == QUIT) {
-
-            cout << "Thank you for using Movie Watchlist Tracker!"
-                 << endl;
+        else if (choice == 0) {
+            cout << endl;
+            cout << "Thanks for using the Movie Watchlist Tracker!" << endl;
         }
 
 
         else {
-
-            cout << "Invalid choice. Please try again."
+            cout << "Invalid option. Please choose a number from 0 to 12."
                  << endl;
         }
     }
-
 
     return 0;
 }
