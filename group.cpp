@@ -1,9 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <limits>
 using namespace std;
-
 
 // =====================================================
 // Author: Kahlil
@@ -17,15 +15,12 @@ private:
     bool watched;
 
 public:
-
-    // Constructor
-    Movie(string t, int y, bool w) {
+    Movie(string t, int y, bool w = false) {
         title = t;
         year = y;
         watched = w;
     }
 
-    // Setter functions
     void SetTitle(string t) {
         title = t;
     }
@@ -38,25 +33,24 @@ public:
         watched = w;
     }
 
-
     // =================================================
     // Author: Malaya
     // Getter functions and PrintMovie
     // =================================================
 
-    string GetTitle() {
+    string GetTitle() const {
         return title;
     }
 
-    int GetYear() {
+    int GetYear() const {
         return year;
     }
 
-    bool GetWatched() {
+    bool GetWatched() const {
         return watched;
     }
 
-    void PrintMovie() {
+    void PrintMovie() const {
         cout << "Title: " << title << endl;
         cout << "Year: " << year << endl;
 
@@ -72,19 +66,19 @@ public:
 
 // Menu constants
 
-const int QUIT = 0;
-const int ADD = 1;
-const int INSERT = 2;
-const int REMOVE = 3;
-const int SEARCH = 4;
-const int VIEW = 5;
-const int SORT_TITLE = 6;
-const int SORT_YEAR = 7;
-const int REVERSE = 8;
-const int OLDEST = 9;
-const int NEWEST = 10;
-const int UPDATE = 11;
-const int FILTER = 12;
+const char QUIT = 'Q';
+const char ADD = 'A';
+const char INSERT = 'B';
+const char REMOVE = 'C';
+const char SEARCH = 'D';
+const char VIEW = 'E';
+const char SORT_TITLE = 'F';
+const char SORT_YEAR = 'G';
+const char REVERSE = 'H';
+const char OLDEST = 'I';
+const char NEWEST = 'J';
+const char UPDATE = 'K';
+const char FILTER = 'L';
 
 
 // =====================================================
@@ -94,29 +88,36 @@ const int FILTER = 12;
 
 void PrintMenu() {
     cout << endl;
-    cout << "MOVIE WATCHLIST TRACKER" << endl;
-    cout << "1. Add Movie" << endl;
-    cout << "2. Insert Movie" << endl;
-    cout << "3. Remove Movie" << endl;
-    cout << "4. Search Movie" << endl;
-    cout << "5. Display All Movies" << endl;
-    cout << "6. Sort Movies by Title" << endl;
-    cout << "7. Sort Movies by Year" << endl;
-    cout << "8. Reverse Watchlist" << endl;
-    cout << "9. Find Oldest Movie" << endl;
-    cout << "10. Find Newest Movie" << endl;
-    cout << "11. Update Watch Status" << endl;
-    cout << "12. Filter Movies by Watch Status" << endl;
-    cout << "0. Quit" << endl;
+    cout << "A. Add Movie" << endl;
+    cout << "B. Insert Movie" << endl;
+    cout << "C. Remove Movie" << endl;
+    cout << "D. Search Movie" << endl;
+    cout << "E. Display All Movies" << endl;
+    cout << "F. Sort Movies by Title" << endl;
+    cout << "G. Sort Movies by Year" << endl;
+    cout << "H. Reverse Watchlist" << endl;
+    cout << "I. Find Oldest Movie" << endl;
+    cout << "J. Find Newest Movie" << endl;
+    cout << "K. Update Watch Status" << endl;
+    cout << "L. Filter Movies by Watch Status" << endl;
+    cout << "Q. Quit" << endl;
+    cout << "----------------------------------------" << endl;
 }
 
 
 int main() {
 
     vector<Movie> watchlist;
-    int choice = -1;
 
-    cout << "Welcome to the Movie Watchlist Tracker!" << endl;
+    watchlist.push_back(Movie("Inception", 2010, false));
+    watchlist.push_back(Movie("The Dark Knight", 2008, false));
+    watchlist.push_back(Movie("Interstellar", 2014, false));
+    watchlist.push_back(Movie("Dune: Part Two", 2024, false));
+
+    char choice = ' ';
+
+    cout << "Use the following menu to manage your movie watchlist!" << endl;
+    cout << "----------------------------------------" << endl;
 
 
     while (choice != QUIT) {
@@ -124,11 +125,9 @@ int main() {
         PrintMenu();
 
         cout << "Enter your choice: ";
+        cin >> choice;
 
-        if (!(cin >> choice)) {
-            cout << "Invalid input. Exiting program." << endl;
-            return 0;
-        }
+        choice = toupper(choice);
 
 
         // =================================================
@@ -142,7 +141,7 @@ int main() {
             int year;
             int watchedInput;
 
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore();
 
             cout << "Enter movie title: ";
             getline(cin, title);
@@ -173,24 +172,39 @@ int main() {
             int watchedInput;
             int position;
 
+            cout << "Current Watchlist:" << endl;
+
+            for (int i = 0; i < watchlist.size(); ++i) {
+                cout << i + 1 << ". "
+                     << watchlist.at(i).GetTitle()
+                     << endl;
+            }
+
+            cout << "Available positions to insert: 1 to "
+                 << watchlist.size() + 1 << endl;
+
             cout << "Enter position to insert movie: ";
             cin >> position;
 
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-            cout << "Enter movie title: ";
-            getline(cin, title);
-
-            cout << "Enter movie year: ";
-            cin >> year;
-
-            cout << "Enter 1 if watched or 0 if not watched: ";
-            cin >> watchedInput;
-
-            Movie newMovie(title, year, watchedInput == 1);
-
             if (position >= 1 &&
                 position <= watchlist.size() + 1) {
+
+                cin.ignore();
+
+                cout << "Enter movie title: ";
+                getline(cin, title);
+
+                cout << "Enter movie year: ";
+                cin >> year;
+
+                cout << "Enter 1 if watched or 0 if not watched: ";
+                cin >> watchedInput;
+
+                Movie newMovie(
+                    title,
+                    year,
+                    watchedInput == 1
+                );
 
                 watchlist.insert(
                     watchlist.begin() + position - 1,
@@ -220,6 +234,14 @@ int main() {
 
                 int position;
 
+                cout << "Current Watchlist:" << endl;
+
+                for (int i = 0; i < watchlist.size(); ++i) {
+                    cout << i + 1 << ". "
+                         << watchlist.at(i).GetTitle()
+                         << endl;
+                }
+
                 cout << "Enter movie number to remove: ";
                 cin >> position;
 
@@ -233,7 +255,6 @@ int main() {
                     cout << "Movie removed!" << endl;
                 }
                 else {
-
                     cout << "Invalid movie number." << endl;
                 }
             }
@@ -250,14 +271,17 @@ int main() {
             string searchTitle;
             bool found = false;
 
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore();
 
             cout << "Enter movie title to search: ";
             getline(cin, searchTitle);
 
-            for (int i = 0; i < watchlist.size(); ++i) {
+            for (int i = 0;
+                 i < watchlist.size();
+                 ++i) {
 
-                if (watchlist.at(i).GetTitle() == searchTitle) {
+                if (watchlist.at(i).GetTitle()
+                    == searchTitle) {
 
                     cout << "Movie found:" << endl;
 
@@ -292,7 +316,9 @@ int main() {
                 cout << endl;
                 cout << "MOVIE WATCHLIST" << endl;
 
-                for (int i = 0; i < watchlist.size(); ++i) {
+                for (int i = 0;
+                     i < watchlist.size();
+                     ++i) {
 
                     cout << endl;
                     cout << "Movie " << i + 1 << endl;
@@ -311,7 +337,9 @@ int main() {
 
         else if (choice == SORT_TITLE) {
 
-            for (int i = 0; i < watchlist.size(); ++i) {
+            for (int i = 0;
+                 i < watchlist.size() - 1;
+                 ++i) {
 
                 int smallestIndex = i;
 
@@ -347,7 +375,9 @@ int main() {
 
         else if (choice == SORT_YEAR) {
 
-            for (int i = 0; i < watchlist.size(); ++i) {
+            for (int i = 0;
+                 i < watchlist.size() - 1;
+                 ++i) {
 
                 int smallestIndex = i;
 
@@ -481,14 +511,17 @@ int main() {
             int watchedInput;
             bool found = false;
 
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore();
 
             cout << "Enter movie title: ";
             getline(cin, title);
 
-            for (int i = 0; i < watchlist.size(); ++i) {
+            for (int i = 0;
+                 i < watchlist.size();
+                 ++i) {
 
-                if (watchlist.at(i).GetTitle() == title) {
+                if (watchlist.at(i).GetTitle()
+                    == title) {
 
                     cout << "Enter 1 if watched or 0 if not watched: ";
                     cin >> watchedInput;
@@ -530,7 +563,9 @@ int main() {
             cout << endl;
             cout << "FILTERED MOVIES" << endl;
 
-            for (int i = 0; i < watchlist.size(); ++i) {
+            for (int i = 0;
+                 i < watchlist.size();
+                 ++i) {
 
                 if (watchlist.at(i).GetWatched()
                     == (status == 1)) {
@@ -553,8 +588,7 @@ int main() {
 
         else if (choice == QUIT) {
 
-            cout << "Thank you for using "
-                 << "Movie Watchlist Tracker!"
+            cout << "Thank you for using Movie Watchlist Tracker!"
                  << endl;
         }
 
